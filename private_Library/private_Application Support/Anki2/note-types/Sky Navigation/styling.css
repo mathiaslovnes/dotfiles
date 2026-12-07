@@ -1,0 +1,48 @@
+
+.card {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: #e7e7ee;
+  background-color: #222;
+  text-align: left;
+  padding: 18px 16px 28px;
+}
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }
+.wrap { max-width: 900px; margin: 0 auto; }
+.kind {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #c4bcff;
+  background: rgba(139, 124, 246, 0.16);
+  border-radius: 999px;
+  padding: 3px 11px;
+  margin-bottom: 12px;
+}
+.prompt { font-size: 20px; font-weight: 500; margin: 2px 0 14px; }
+.sky img, .card img { max-width: 100%; height: auto; border: none; border-radius: 12px; display: block; margin: 0 auto; }
+.sky { margin: 6px 0 14px; }
+hr#answer { border: none; height: 0; margin: 10px 0; }
+.panel {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 14px;
+  padding: 12px 16px 13px;
+  margin: 12px 0;
+}
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a99cff;
+  margin-bottom: 5px;
+}
+.answer { font-size: 20px; }
+.answer ul { margin: 2px 0; padding-left: 1.15em; }
+.answer li { margin: 3px 0; }
+.answer li::marker { color: #8b7cf6; }
+.answer b { color: #cfc8ff; font-weight: 600; }
+.extra { font-size: 16.5px; color: #c9c9d4; }

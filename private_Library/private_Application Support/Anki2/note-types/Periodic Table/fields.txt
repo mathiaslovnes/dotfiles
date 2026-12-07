@@ -1,0 +1,6 @@
+Picture
+Name
+Number
+Symbol
+Memory sentence
+SpecialLocation

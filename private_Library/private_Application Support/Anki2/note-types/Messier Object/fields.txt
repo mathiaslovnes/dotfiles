@@ -1,0 +1,8 @@
+mid
+cons
+type
+name
+discoveredby
+description
+consimage
+objectimage

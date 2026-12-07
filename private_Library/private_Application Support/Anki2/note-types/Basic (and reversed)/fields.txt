@@ -1,0 +1,13 @@
+LatinName
+Image
+Image90
+Image180
+Image270
+ImageSvg
+Borders
+Borders90
+Borders180
+Borders270
+Abbreviation
+GermanName
+JapaneseName

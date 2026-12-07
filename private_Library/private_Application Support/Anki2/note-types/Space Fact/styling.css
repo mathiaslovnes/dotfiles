@@ -1,0 +1,22 @@
+.card { font-family: -apple-system, "Helvetica Neue", Helvetica, sans-serif; font-size: 18px; text-align: center; color: #e8e8ea; background-color: rgb(43, 43, 43); margin: 0; padding: 28px 18px 40px; }
+.wrap { max-width: 680px; margin: 0 auto; }
+.kind { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); padding: 4px 12px; border-radius: 999px; background: var(--accent-dim); }
+.prompt { margin: 22px auto 0; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,0.045); border-left: 3px solid var(--accent); font-size: 22px; line-height: 1.45; text-align: left; }
+.hint { margin-top: 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8c8c93; }
+hr#answer { border: 0; border-top: 1px solid rgba(255,255,255,0.10); margin: 26px 0 0; }
+.sec { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,0.04); text-align: left; line-height: 1.55; }
+.lbl { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tile { border-radius: 20px; background: rgba(255,255,255,0.045); border: 1px solid var(--accent-line); }
+.wrap { --accent: #7cb8ff; --accent-dim: rgba(124,184,255,0.14); --accent-line: rgba(124,184,255,0.35); }
+.wrap[data-deck*="Medicine"] { --accent: #6fdc9b; --accent-dim: rgba(111,220,155,0.14); --accent-line: rgba(111,220,155,0.35); }
+.wrap[data-deck*="Statistic"] { --accent: #ff9ecb; --accent-dim: rgba(255,158,203,0.14); --accent-line: rgba(255,158,203,0.35); }
+
+.answer { font-size: 20px; }
+.extra { font-size: 16px; color: #c4c4ca; }
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }
+
+/* lists in answers */
+.sec ul { margin: 2px 0 0; padding-left: 20px; }
+.sec li { margin: 3px 0; }

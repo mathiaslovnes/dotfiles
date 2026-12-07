@@ -1,0 +1,17 @@
+<div class="wrap">
+<div class="kind">{{Kind}}</div>
+<div class="prompt">{{Prompt}}</div>
+<hr id=answer>
+<div class="panel answer"><div class="label">Answer</div>{{Answer}}</div>
+{{#Back image}}<div class="sky"><div id="skyjs"></div><div id="skyfb" style="display:none">{{Back image}}</div></div>
+<script>
+(function(){
+  var side = "back";
+  function fb(){ var f = document.getElementById("skyfb"); if (f) f.style.display = "block"; }
+  function go(){ try { if (!window.SKYNAV || !window.SKYNAV.card(side)) fb(); } catch (e) { fb(); } }
+  if (window.SKYNAV) go();
+  else { var s = document.createElement("script"); s.src = "_skynav_v1.js"; s.onload = go; s.onerror = fb; document.head.appendChild(s); }
+})();
+</script>{{/Back image}}
+{{#Extra}}<div class="panel extra"><div class="label">Good to know</div>{{Extra}}</div>{{/Extra}}
+</div>

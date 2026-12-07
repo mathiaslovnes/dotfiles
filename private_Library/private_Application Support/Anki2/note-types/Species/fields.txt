@@ -1,0 +1,43 @@
+EOL ID
+Scientific
+English
+Observations
+Identification
+Images
+Conservation status
+iNaturalist ID
+GBIF ID
+Taxonomic sort
+Observations sort
+Arabic
+Azerbaijani
+Bulgarian
+Catalan
+Croatian
+Czech
+Danish
+Dutch
+Estonian
+Finnish
+French
+German
+Hebrew
+Hungarian
+Indonesian
+Italian
+Japanese
+Lithuanian
+Malay
+Norwegian
+Persian
+Polish
+Portuguese
+Russian
+Serbian
+Slovak
+Spanish
+Swedish
+Thai
+Turkish
+Ukrainian
+Vietnamese

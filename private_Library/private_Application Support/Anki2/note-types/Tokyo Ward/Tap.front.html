@@ -1,0 +1,15 @@
+<div class="tap">
+<div class="jp jp-q">{{Kanji}}</div>
+<div class="ward-hint">Tap where it is</div>
+<div id="wardmap" class="tappable" data-ward="{{text:Kanji}}"></div>
+<div class="ward-credit">Boundaries: 国土数値情報（行政区域データ）, MLIT · Map: Soren Bradley, CC BY 4.0</div>
+<script>
+(function(){
+  var side = "front";
+  function fail(){ var m = document.getElementById("wardmap"); if (m && !m.innerHTML) m.innerHTML = '<div class="ward-sub">The map did not load.</div>'; }
+  function go(){ try { if (!window.TOKYO_WARD_CARD || !window.TOKYO_WARD_CARD(side)) fail(); } catch (e) { fail(); } }
+  if (window.TOKYO_WARD_CARD) go();
+  else { var s = document.createElement("script"); s.src = "_tokyo_wards_v3.js"; s.onload = go; s.onerror = fail; document.head.appendChild(s); }
+})();
+</script>
+</div>

@@ -1,0 +1,22 @@
+{{FrontSide}}
+<div class="wrap">
+<hr id=answer>
+<div class="name" id="gname">{{Written}}</div>
+<div class="say" id="gsay"></div>
+<div class="case">{{text:Upper-Lower}}</div>
+<div class="audio">{{Audio}}</div>
+{{#Used for}}<div class="sec use"><div class="lbl">Used for</div>{{Used for}}</div>{{/Used for}}
+{{#Notes}}<div class="sec notes"><div class="lbl">Note</div>{{Notes}}</div>{{/Notes}}
+</div>
+<script>
+(function () {
+  var P = {alpha: 'AL-fuh', beta: 'BAY-tuh', gamma: 'GAM-uh', delta: 'DEL-tuh', epsilon: 'EP-sih-lon',
+    digamma: 'dye-GAM-uh', zeta: 'ZAY-tuh', eta: 'AY-tuh', theta: 'THAY-tuh', kappa: 'KAP-uh',
+    lambda: 'LAM-duh', mu: 'MYOO', nu: 'NYOO', xi: 'KSAI, k + "sigh" (some say ZAI)', pi: 'PIE',
+    rho: 'ROH', sigma: 'SIG-muh', tau: 'TOW, rhymes with "cow"', upsilon: 'OOP-sih-lon',
+    phi: 'FIE, like "fly" without the l', chi: 'KAI, like "sky" without the s', psi: 'SAI, like "sigh" (some say PSAI)',
+    omega: 'oh-MAY-guh', iota: 'eye-OH-tuh', omicron: 'OH-mih-kron'};
+  var n = (document.getElementById('gname').textContent || '').trim().toLowerCase();
+  document.getElementById('gsay').textContent = P[n] ? 'say: ' + P[n] : '';
+})();
+</script>

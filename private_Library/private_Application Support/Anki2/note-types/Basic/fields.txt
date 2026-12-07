@@ -1,0 +1,8 @@
+Station Name (Kanji)
+Station Name (Hiragana)
+Station Name (Romaji)
+Example Sentence (Kanji)
+Example Sentence (Romaji)
+Example Sentence (English)
+Station Name (Audio)
+Station Sign

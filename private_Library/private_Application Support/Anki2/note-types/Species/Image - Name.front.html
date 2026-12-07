@@ -1,0 +1,73 @@
+<div class="container">
+	<div id="front-img-w-txt" class="img-w-txt">
+		<div class="img-container"></div>
+		<div class="credit"></div>
+	</div>
+</div>
+<div class="container btn-container">
+	<button class="reroll" id="btn" onclick="next_img()">
+		<b> ↻ </b>
+	</button>
+</div>
+<div id="front-images-data" style="display:none;">{{Images}}</div>
+<p id="console"></p>
+
+<script type="text/javascript">
+try {
+	var images = document.getElementById('front-images-data').innerHTML.split(';;');
+	var randomIdx = Math.floor(Math.random() * images.length);
+
+	if (images.length == 1) {
+		document.querySelector('#btn').style.display = "none";
+	}
+
+	function next_img() {
+		randomIdx = (randomIdx + 1) % images.length;
+		show_img();
+	}
+
+	function unescape_uri(text) {
+		try {
+			return decodeURIComponent(text);
+		} catch (error) {
+			return text;
+		}
+	}
+
+	function show_img() {
+		var currImg = images[randomIdx].split('|');
+		document.querySelector('.img-container').innerHTML = currImg[0];
+		var copyright = unescape_uri(currImg[1] || '');
+		var licenseCode = unescape_uri(currImg[2] || '');
+		if (copyright.length > 0) {
+			copyright = `<a href="https://creativecommons.org/licenses/${licenseCode.substr(3)}/4.0/">©</a> ` + copyright;
+		}
+		document.querySelector('.credit').innerHTML = copyright;
+	}
+
+	show_img();
+
+	function print(text) {
+		document.querySelector('#console').innerHTML = text;
+	}
+
+	// Adds eventlistener on first card only.
+	if (!window.speciesListenerAdded) {
+		document.addEventListener('keyup', function on_species_keyup(event) {
+			var imgWText = document.querySelector('#front-img-w-txt');
+
+			// Only use shortcut on this card type.
+			if (imgWText) {
+				var key = event.key || event.keyCode;
+
+				if (key === 'n' || key === 'N') {
+					next_img();
+				}
+			}
+		});
+		window.speciesListenerAdded = true;
+	}
+} catch (error) {
+	document.querySelector('#console').innerHTML = error;
+}
+</script>

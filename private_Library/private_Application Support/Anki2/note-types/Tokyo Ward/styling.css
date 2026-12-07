@@ -1,0 +1,188 @@
+@font-face { font-family: myfont; src: url('_BIZ-UDMinchoM.ttc'); unicode-range: U+3000-30FF, U+FF00-FFEF, U+4E00-9FAF; size-adjust: 130%; }
+@font-face { font-family: myfallback; src: local('HiraMinProN-W3'), local('Hiragino Mincho ProN W3'); unicode-range: U+3000-30FF, U+FF00-FFEF, U+4E00-9FAF; size-adjust: 130%; }
+.card {
+ font-family: arial;
+ font-size: 20px;
+ text-align: center;
+ color: black;
+}
+
+.win .jp{font-family: "Meiryo"}
+.linux .jp{font-family: "Kochi Mincho"}
+
+.map{height:80%;}
+.flag{height:350px;}
+.flag img{border:1px solid black;}
+
+#answer{height:20%;}
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }
+
+/* answer line: same font as sentence mining */
+.jp { font-family: myfont, myfallback, "BIZ UDMincho", serif; font-size: 32px; line-height: 1.5; }
+.jp-audio { margin-top: 6px; }
+
+/* tap card (map styles from Cities, scoped) */
+.nightMode .tap a {
+  color: lightskyblue;
+}
+.tap .header {
+	font-size: 26px;
+	line-height: 1.6;
+}
+.tap .left-align {
+ text-align: left;
+}
+.tap .map-w-txt {
+	display: inline-block;
+	margin-bottom: 6px;
+}
+.tap .map-w-pog {
+	position: relative;
+  max-width: fit-content;
+}
+.tap .map img {
+	max-width: 100%;
+	max-height: 78vh; /* Image should take up 78% of height */
+	object-fit: contain;
+	display: block;
+	background-color: white;
+	box-shadow: inset 0px 0px 0px 1px var(--canvas);
+}
+.tap .pog-outer {
+	position: absolute;
+}
+.tap .pog-inner {
+	position: absolute;
+	left:-9px;
+	top:-9px;
+	line-height: 0;
+}
+.tap .name-credit {
+	display: flex;
+}
+.tap .name {
+	font-size: 14px;
+	flex: 1;
+  width: 0;
+	text-align: left;
+}
+.tap .credit {
+	display: inline-block;
+	float: right;
+	text-align: left;
+	max-width: 50%;
+	color: gray;
+	font-size: 8px;
+	margin-left: 8px;
+}
+.tap .credit a {
+	color: inherit;
+	text-decoration: underline;
+}
+.tap .credit p {
+	margin: 0;
+}
+.tap .credit ul {
+	display: inline-block;
+	padding-left: 12px;
+	vertical-align: top;
+	margin: 0;
+}
+.tap .reroll {
+	font-size: 20px !important;
+}
+.mobile .tap .reroll {
+	font-size: 32px !important;
+}
+.tap .reroll:disabled {
+	pointer-events: none;
+	opacity: 0.5;
+}
+.tap .blank-row {
+	height: 10px;
+}
+.tap a:focus {
+	outline: none; /* Remove focus outline on urls */
+}
+.tap .distance {
+	font-size: 11px;
+	color: gray;
+}
+.tap #distance-value {
+	font-size: 24px;
+}
+.tap #distance-container {
+	display: inline-block;
+	padding: 4px 15px;
+	border: 1px solid var(--border-subtle);
+	background: var(--button-bg);
+	border-radius: var(--border-radius);
+	margin-top: -4px;
+	margin-bottom: 10px;
+}
+.night_mode .tap .svg {}
+.tap .button {
+	display: inline-block;
+	width: 66px;
+	line-height: 34px;
+	box-shadow: 0px 3px 1px -2px rgb(20 20 20 / 20%), 0px 2px 2px 0px rgb(20 20 20 / 14%), 0px 1px 5px 0px rgb(20 20 20 / 12%);
+}
+.win .tap .button,
+.mac .tap .button,
+.linux:not(.android) .tap .button {
+	border: 1px solid var(--border-subtle);
+	border-bottom-color: var(--shadow);
+	background: var(--button-bg);
+	border-radius: var(--border-radius-large);
+	color: var(--fg);
+}
+.win .tap .button:hover,
+.mac .tap .button:hover,
+.linux:not(.android) .tap .button:hover {
+	box-shadow: 0px 3px 1px -2px rgb(20 20 20 / 20%), 0px 2px 2px 0px rgb(20 20 20 / 14%), 0px 1px 5px 0px rgb(20 20 20 / 12%);
+	background: linear-gradient(180deg, var(--button-gradient-start) 0%, var(--button-gradient-end) 100%);
+	transition: box-shadow .2s linear;
+}
+.win .tap .button.disabled,
+.mac .tap .button.disabled,
+.linux:not(.android) .tap .button.disabled {
+	color: var(--fg-disabled);
+	box-shadow: none !important;
+	background-color: var(--button-gradient-end);
+	border-bottom-color: var(--border-subtle);
+}
+.mobile .tap .button {
+	border: 1px solid #E0E0E0;
+	width: 100px;
+	line-height: 50px;
+	text-decoration: none;
+	border-radius: 8px;
+	color: black;
+	-webkit-tap-highlight-color: transparent;
+}
+.mobile .tap .nightMode .button {
+	filter: invert(1);
+	box-shadow: none;
+	border-width: 2px;
+	-webkit-tap-highlight-color: #80808060;
+}
+.mobile .tap .button.disabled {
+	color: #D9D9D9;
+	box-shadow: none;
+}
+.tap .nightMode.card,
+.night_mode .tap .card { background-color: #222 !important; }
+.tap .map { height: auto; }
+.tap .jp-q { margin-bottom: 8px; }
+
+/* Tokyo ward tap map */
+.tap .ward-hint { font-size: 15px; color: #9a9fb5; text-align: center; margin: 4px 0 10px; }
+.tap #wardmap { max-width: 760px; margin: 0 auto; }
+.tap #wardres { text-align: center; margin: 0 auto 12px; }
+.tap .ward-ok, .tap .ward-miss { display: inline-block; font-size: 20px; font-weight: 600; padding: 8px 18px; border-radius: 12px; }
+.tap .ward-ok { background: rgba(110, 200, 140, 0.16); color: #9be3b2; }
+.tap .ward-miss { background: rgba(255, 159, 26, 0.14); color: #ffc070; }
+.tap .ward-sub { font-size: 15px; color: #9a9fb5; margin-top: 6px; }
+.tap .ward-credit { font-size: 11px; color: #6c7086; text-align: right; max-width: 760px; margin: 4px auto 0; }

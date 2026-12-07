@@ -1,0 +1,9 @@
+Country
+Country info
+Capital
+Capital info
+Capital hint
+Flag
+Flag similarity
+Map
+Region code

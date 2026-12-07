@@ -1,0 +1,26 @@
+.card { font-family: -apple-system, "Helvetica Neue", Helvetica, sans-serif; font-size: 18px; text-align: center; color: #e8e8ea; background-color: rgb(43, 43, 43); margin: 0; padding: 28px 18px 40px; }
+.wrap { max-width: 680px; margin: 0 auto; --accent: #f2c14e; --accent-dim: rgba(242,193,78,0.14); }
+.wrap.Fallacies { --accent: #5fd3c4; --accent-dim: rgba(95,211,196,0.14); }
+.kind { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); padding: 4px 12px; border-radius: 999px; background: var(--accent-dim); }
+.wrap.Biases .kind::before { content: "Cognitive bias"; }
+.wrap.Fallacies .kind::before { content: "Logical fallacy"; }
+.wrap:not(.Biases):not(.Fallacies) .kind::before { content: "Bias or fallacy"; }
+.title { margin-top: 18px; font-size: 30px; font-weight: 700; letter-spacing: 0.3px; line-height: 1.2; text-transform: capitalize; }
+.title img { display: block; width: 46px; height: 46px; padding: 17px; margin: 0 auto 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+.title br { display: none; }
+.prompt { margin: 22px auto 0; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,0.045); border-left: 3px solid var(--accent); font-size: 21px; line-height: 1.5; text-align: left; }
+.hint { margin-top: 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8c8c93; }
+hr#answer { border: 0; border-top: 1px solid rgba(255,255,255,0.10); margin: 26px 0 0; }
+.sec { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,0.04); text-align: left; line-height: 1.55; }
+.lbl { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.summary { font-size: 19px; }
+.ex { font-size: 17px; font-style: italic; color: #d6d6db; }
+
+.ex-label::before { content: "Example"; }
+
+.desc { font-size: 15px; color: #b9b9c0; }
+.desc div:empty { display: none; }
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }
+.tip { font-size: 17px; color: #d6d6db; }

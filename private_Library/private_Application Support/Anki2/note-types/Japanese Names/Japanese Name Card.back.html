@@ -1,0 +1,124 @@
+
+                <div class="card-back">
+                    <div class="kanji">{{Kanji}}</div>
+                    <div class="ranking">#{{Ranking}}</div>
+                    
+                    <div class="reading">{{Reading}}</div><div class="jp-audio">{{Audio}}</div>
+                    
+                    <!-- Always visible info section -->
+                    <div id="infoPanel" class="info-panel">
+                        <div class="info-content">
+                            <div class="no-info">情報を読み込み中...</div>
+                            <div id="cardData" style="display: none;">{{CardData}}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <script>
+                function loadInfo() {
+                    var panel = document.getElementById('infoPanel');
+                    var cardData = document.getElementById('cardData');
+                    
+                    if (!panel) {
+                        return;
+                    }
+                    
+                    if (!cardData) {
+                        return;
+                    }
+                    
+                    // Check if we already loaded content
+                    var infoContent = document.querySelector('.info-content');
+                    if (infoContent && infoContent.innerHTML && infoContent.innerHTML.indexOf('section-title') > -1) {
+                        return;
+                    }
+                    
+                    try {
+                        var data = {};
+                        var rawData = cardData.textContent || cardData.innerHTML || '';
+                        
+                        if (!rawData.trim()) {
+                            infoContent.innerHTML = '<div class="no-info">データを読み込み中...</div>';
+                            return;
+                        }
+                        
+                        // Parse card data
+                        try {
+                            data = JSON.parse(rawData);
+                        } catch (e) {
+                            infoContent.innerHTML = '<div class="no-info">データの解析に失敗しました</div>';
+                            return;
+                        }
+                        
+                        var html = '';
+                        
+                        // Add kanji information
+                        if (data.kanji_info && Object.keys(data.kanji_info).length > 0) {
+                            html += '<div class="section-title">漢字情報</div>';
+                            html += formatKanjiInfo(data.kanji_info);
+                        }
+                        
+                        // Add Yahoo search link
+                        if (data.yahoo_search) {
+                            html += '<div class="section-title">検索</div>';
+                            html += '<div class="yahoo-search">';
+                            html += '<a href="' + data.yahoo_search + '" target="_blank" rel="noopener">Yahoo検索で「' + document.querySelector('.kanji').textContent + '」を調べる</a>';
+                            html += '</div>';
+                        }
+                        
+                        if (html === '') {
+                            html = '<div class="no-info">追加情報は利用できません</div>';
+                        }
+                        
+                        infoContent.innerHTML = html;
+                    } catch (e) {
+                        document.querySelector('.info-content').innerHTML = '<div class="no-info">情報を読み込めませんでした: ' + e.message + '</div>';
+                    }
+                }
+                
+                function formatKanjiInfo(kanjiInfo) {
+                    var html = '<div class="kanji-info">';
+                    
+                    for (var kanji in kanjiInfo) {
+                        var data = kanjiInfo[kanji];
+                        html += '<div class="kanji-section"><h4>' + kanji + '</h4>';
+                        
+                        // Add kanji links
+                        html += '<div class="kanji-links">';
+                        html += '<a href="https://jisho.org/search/' + encodeURIComponent(kanji) + '" target="_blank" rel="noopener">Jisho</a>';
+                        html += '<a href="https://www.weblio.jp/content/' + encodeURIComponent(kanji) + '" target="_blank" rel="noopener">Weblio</a>';
+                        html += '</div>';
+                        
+                        if (data.meaning) {
+                            html += '<div class="info-item"><span class="label">意味:</span> ' + data.meaning + '</div>';
+                        }
+                        if (data.kunyomi && data.kunyomi.length > 0) {
+                            html += '<div class="info-item"><span class="label">訓読み:</span> ' + data.kunyomi.join(', ') + '</div>';
+                        }
+                        if (data.onyomi && data.onyomi.length > 0) {
+                            html += '<div class="info-item"><span class="label">音読み:</span> ' + data.onyomi.join(', ') + '</div>';
+                        }
+                        if (data.nanori && data.nanori.length > 0) {
+                            html += '<div class="info-item"><span class="label">名乗り:</span> ' + data.nanori.join(', ') + '</div>';
+                        }
+                        if (data.words && data.words.length > 0) {
+                            html += '<div class="info-item"><span class="label">一般的な単語:</span>';
+                            html += '<div class="word-list">';
+                            data.words.forEach(function(word) {
+                                html += '<div class="word-item"><span class="word-kanji">' + word.kanji + '</span> <span class="word-reading">(' + word.reading + ')</span> <span class="word-meaning">' + word.meaning + '</span></div>';
+                            });
+                            html += '</div></div>';
+                        }
+                        html += '</div>';
+                    }
+                    
+                    html += '</div>';
+                    return html;
+                }
+                
+                // Simple timeout approach - wait for card to be ready
+                setTimeout(function() {
+                    loadInfo();
+                }, 0);
+                </script>
+            

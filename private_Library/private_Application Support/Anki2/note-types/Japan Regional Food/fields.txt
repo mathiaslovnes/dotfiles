@@ -1,0 +1,10 @@
+Dish
+Dish reading
+Description
+Picture
+Prefecture
+Prefecture reading
+Region
+Flagship
+Also
+Audio

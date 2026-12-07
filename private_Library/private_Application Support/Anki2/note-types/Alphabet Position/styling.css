@@ -1,0 +1,19 @@
+.card { font-family: -apple-system, "Helvetica Neue", Helvetica, sans-serif; font-size: 18px; text-align: center; color: #e8e8ea; background-color: rgb(43, 43, 43); margin: 0; padding: 28px 18px 40px; }
+.wrap { max-width: 680px; margin: 0 auto; }
+.kind { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); padding: 4px 12px; border-radius: 999px; background: var(--accent-dim); }
+.prompt { margin: 22px auto 0; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,0.045); border-left: 3px solid var(--accent); font-size: 22px; line-height: 1.45; text-align: left; }
+.hint { margin-top: 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8c8c93; }
+hr#answer { border: 0; border-top: 1px solid rgba(255,255,255,0.10); margin: 26px 0 0; }
+.sec { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,0.04); text-align: left; line-height: 1.55; }
+.lbl { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tile { border-radius: 20px; background: rgba(255,255,255,0.06); }
+.wrap { --accent: #c5e86c; --accent-dim: rgba(197,232,108,0.14); --accent-line: rgba(197,232,108,0.35); }
+
+.big { display: inline-flex; align-items: center; justify-content: center; min-width: 150px; height: 150px; padding: 0 16px; margin-top: 18px; font-size: 92px; font-weight: 700; }
+.ans { font-size: 72px; font-weight: 700; color: var(--accent); margin-top: 16px; }
+.anchor { font-size: 18px; color: #c4c4ca; margin-top: 6px; }
+.strip { font-family: "SF Mono", Menlo, monospace; font-size: 17px; letter-spacing: 3px; color: #77777f; margin-top: 20px; }
+.strip b { color: var(--accent); }
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }

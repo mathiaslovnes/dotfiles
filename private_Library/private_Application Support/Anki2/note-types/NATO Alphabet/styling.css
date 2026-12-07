@@ -1,0 +1,22 @@
+.card { font-family: -apple-system, "Helvetica Neue", Helvetica, sans-serif; font-size: 18px; text-align: center; color: #e8e8ea; background-color: rgb(43, 43, 43); margin: 0; padding: 28px 18px 40px; }
+.wrap { max-width: 680px; margin: 0 auto; }
+.kind { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); padding: 4px 12px; border-radius: 999px; background: var(--accent-dim); }
+.prompt { margin: 22px auto 0; padding: 22px 24px; border-radius: 16px; background: rgba(255,255,255,0.045); border-left: 3px solid var(--accent); font-size: 22px; line-height: 1.45; text-align: left; }
+.hint { margin-top: 18px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8c8c93; }
+hr#answer { border: 0; border-top: 1px solid rgba(255,255,255,0.10); margin: 26px 0 0; }
+.sec { margin-top: 18px; padding: 16px 20px; border-radius: 14px; background: rgba(255,255,255,0.04); text-align: left; line-height: 1.55; }
+.lbl { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tile { border-radius: 20px; background: rgba(255,255,255,0.06); }
+.wrap { --accent: #ffab5e; --accent-dim: rgba(255,171,94,0.14); --accent-line: rgba(255,171,94,0.35); }
+
+.letter { display: inline-flex; align-items: center; justify-content: center; width: 150px; height: 150px; margin-top: 18px; font-size: 96px; font-weight: 700; }
+.word { font-size: 46px; font-weight: 700; margin-top: 18px; }
+.alt { font-size: 15px; color: #8c8c93; margin-top: 2px; }
+.alt:empty { display: none; }
+.pic img { width: 170px; height: 170px; object-fit: cover; border-radius: 16px; margin-top: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+.pron { margin-top: 14px; font-size: 17px; color: #b8b8be; line-height: 1.6; }
+.pron i { font-style: normal; color: var(--accent); font-weight: 600; letter-spacing: 0.5px; }
+.audio { margin-top: 8px; }
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }

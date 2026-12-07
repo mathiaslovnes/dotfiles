@@ -1,0 +1,32 @@
+.card {
+    font-family: arial;
+    font-size: 20px;
+    text-align: center;
+    color: black;
+    background-color: white;
+}
+
+.front {
+    font-size: 24px; /* Set front card font size */
+    text-align: center;  /* Centers text horizontally */
+    padding-top: 25%;   /* Adds 25% padding to push content down */
+    height: 100vh;      /* Ensures the card takes up the full screen height */
+    display: flex;
+    flex-direction: column; /* Ensures elements stack vertically */
+    justify-content: flex-start; /* Aligns elements at the top (with padding from `padding-top`) */
+    align-items: center;  /* Centers horizontally */
+}
+
+.back {
+    font-size: 20px; /* Set back card font size */
+    text-align: left;  /* Left align content on the back card */
+    padding-top: 25%;  /* Adds 25% padding to push content down */
+    height: 100vh;     /* Ensures the back card takes up the full height */
+}
+
+.front-content {
+    font-size: 24px; /* Adjust to your preferred size */
+}
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }

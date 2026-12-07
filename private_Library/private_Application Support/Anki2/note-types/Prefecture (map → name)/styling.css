@@ -1,0 +1,12 @@
+.card {
+ font-family: arial;
+ font-size: 20px;
+ text-align: center;
+}
+
+.name {
+	font-size: 32px;
+}
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }

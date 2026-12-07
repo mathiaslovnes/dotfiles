@@ -1,0 +1,5 @@
+Ranking
+Kanji
+Reading
+CardData
+Audio
