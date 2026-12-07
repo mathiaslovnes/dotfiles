@@ -4,3 +4,4 @@ Romaji
 Dates
 Type
 Note
+Audio

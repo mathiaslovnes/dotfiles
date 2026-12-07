@@ -122,7 +122,9 @@ def media():
         copy(e.path, dst)
         copied += 1
     gone = [n for n in os.listdir(out) if n not in have]
-    if len(gone) > max(200, len(have) // 20):  # mass loss (restored profile, damaged folder): don't mirror it
+    # mass loss (restored profile, damaged folder): don't mirror it, unless the deletion was deliberate
+    # (e.g. Check Media): then run once with ANKI_BACKUP_ACCEPT_DELETIONS=1
+    if len(gone) > max(200, len(have) // 20) and not os.environ.get("ANKI_BACKUP_ACCEPT_DELETIONS"):
         log(f"media: {len(gone)} files missing from collection.media, mirror left untouched")
         notify(f"{len(gone)} media files vanished from Anki; iCloud mirror not changed")
         gone = []

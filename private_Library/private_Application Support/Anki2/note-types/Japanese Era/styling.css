@@ -60,3 +60,6 @@ hr.sep {
   margin: 14px auto;
   width: 60%;
 }
+
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }

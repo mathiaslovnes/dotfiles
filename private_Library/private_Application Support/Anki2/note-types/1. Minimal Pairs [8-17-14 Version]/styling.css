@@ -13,5 +13,5 @@ img {
   max-height: 200px;
 }
 
-
-
+/* dark-bg-fix */
+body.nightMode, .nightMode.card, .card.nightMode, .night_mode .card { background-color: #222 !important; }

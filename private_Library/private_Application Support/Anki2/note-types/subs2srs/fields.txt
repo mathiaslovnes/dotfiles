@@ -8,7 +8,6 @@ pitch-graph
 word-class
 definition
 explanation
-pitch-manual
 picture
 freq
 freq-breakdown
