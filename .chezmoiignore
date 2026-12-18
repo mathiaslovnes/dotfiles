@@ -36,9 +36,6 @@
 **/addons21/*/user_files
 **/addons21/*/user_files/**
 **/addons21/*/*log*.txt
-# What the Anki scripts write: backups, images and logs of changes to the collection
-scripts/output
-scripts/output/**
 
 # Linux-only files — don't create these on macOS
 {{ if ne .chezmoi.os "linux" }}

@@ -8,7 +8,8 @@ Safety:
   - The cropped image is saved under a NEW name (…_crop.webp). The original file is
     never modified or deleted; it stays in the media folder until you run
     Check Media -> Delete Unused yourself.
-  - Every change is appended to crop_log.tsv (note id, old picture field, new picture field)
+  - Every change is appended to crop_log.tsv in ~/Documents/anki-script-output (note id, old picture
+    field, new picture field)
     BEFORE the next note is touched, so a crash leaves an accurate log.
   - MODE = "revert" puts the old picture field back on every note in the log
     (only if the field still holds what this script wrote, so later edits are kept).
@@ -38,8 +39,9 @@ LIMIT = None  # crop at most this many pictures; None = all
 # ----------------------------------------
 
 ANKI_URL = "http://127.0.0.1:8765"
-LOG_FILE = "crop_log.tsv"
-SHEET_DIR = "crop_review"
+OUT = os.path.expanduser("~/Documents/anki-script-output")  # in Documents, so iCloud keeps the log
+LOG_FILE = f"{OUT}/crop_log.tsv"
+SHEET_DIR = f"{OUT}/crop_review"
 
 
 def anki(action, **params):
@@ -143,7 +145,7 @@ def contact_sheets(items):
 
 def revert():
     if not os.path.exists(LOG_FILE):
-        raise SystemExit(f"No {LOG_FILE} here, nothing to revert.")
+        raise SystemExit(f"No {LOG_FILE}, nothing to revert.")
     entries = {}
     with open(LOG_FILE, encoding="utf-8") as fh:
         for line in fh:
@@ -266,7 +268,7 @@ def main():
     if MODE == "dry-run":
         contact_sheets(todo)
         print(
-            f"\nDRY RUN - every picture is in ./{SHEET_DIR}/ (red box = what is kept). "
+            f"\nDRY RUN - every picture is in {SHEET_DIR}/ (red box = what is kept). "
             'Set MODE = "crop" to crop.'
         )
     else:

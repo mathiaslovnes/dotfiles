@@ -3,11 +3,10 @@
 1. add-on code: per-note-type field settings (alx/profiles.py) + side-aware key routing
 2. add-on config (meta.json): core6k entry in extra_note_types
 3. core6k template: _cardKey script instead of the old keydown script, + #llmDefinition CSS
-Backups are written next to this script before anything changes."""
+Backups are written to ~/Documents/anki-script-output before anything changes."""
 import json, os, shutil, time, urllib.request
 
 ADDON = os.path.expanduser("~/Library/Application Support/Anki2/addons21/ai_language_explainer_claude")
-HERE = os.path.dirname(os.path.abspath(__file__))
 STAMP = time.strftime("%Y%m%d-%H%M%S")
 
 def anki(action, **params):
@@ -19,7 +18,7 @@ def anki(action, **params):
     return res["result"]
 
 # ---------- backups ----------
-bdir = os.path.join(HERE, f"backup-core6k-llm-{STAMP}")
+bdir = os.path.expanduser(f"~/Documents/anki-script-output/backup-core6k-llm-{STAMP}")
 os.makedirs(bdir)
 shutil.copytree(ADDON, os.path.join(bdir, "addon"), ignore=shutil.ignore_patterns("__pycache__"))
 json.dump({"templates": anki("modelTemplates", modelName="core6k"),

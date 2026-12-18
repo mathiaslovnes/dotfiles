@@ -9,6 +9,7 @@ Run with DRY_RUN = True first and check the sample output.
 
 import html
 import json
+import os
 import re
 import unicodedata
 import urllib.request
@@ -25,6 +26,7 @@ LIMIT = None  # only check this many notes without a category; None = all
 ANKI_URL = "http://127.0.0.1:8765"
 YOMITAN_URL = "http://127.0.0.1:19633/ankiFields"
 MARKERS = ["expression", "reading", "pitch-accent-categories"]
+OUT = os.path.expanduser("~/Documents/anki-script-output")  # in Documents, so iCloud keeps the change lists
 
 
 def post(url, payload, timeout=60):
@@ -171,11 +173,11 @@ def main():
                 skipped.append(f"{word}\t{reading}\t{reason}")
         print(f"  checked {min(i + 200, len(all_ids))}/{len(all_ids)} notes")
 
-    with open("planned_changes.tsv", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/planned_changes.tsv", "w", encoding="utf-8") as fh:
         fh.write(
             "\n".join(f"{w}\t{r}\t{new[CATEGORY_FIELD]}" for _, w, r, new in updates)
         )
-    with open("skipped.tsv", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/skipped.tsv", "w", encoding="utf-8") as fh:
         fh.write("\n".join(skipped))
 
     reasons = {}
@@ -187,7 +189,7 @@ def main():
     )
     for k, v in sorted(reasons.items(), key=lambda kv: -kv[1]):
         print(f"  skipped, {k}: {v}")
-    print("Full lists: planned_changes.tsv, skipped.tsv")
+    print(f"Full lists: planned_changes.tsv, skipped.tsv in {OUT}")
 
     if DRY_RUN:
         print("\nDRY RUN - sample of changes:")

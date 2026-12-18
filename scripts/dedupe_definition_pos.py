@@ -20,7 +20,8 @@ after the same notation clean-up as fill_word_class.py (brackets, サ変 -> ス�
   python3 dedupe_definition_pos.py              dry run
   python3 dedupe_definition_pos.py --apply      write  (add --upgrade / --prefer-definition)
 
-Every change is logged to scripts/removed/definition-pos-<time>.json (note id: old fields)."""
+Every change is logged to ~/Documents/anki-script-output/removed/definition-pos-<time>.json (note id: old
+fields)."""
 import importlib.util, json, os, re, sys, time
 from collections import Counter
 
@@ -41,7 +42,7 @@ LEAD = re.compile(rf"^((?:\s|&nbsp;|<[^>]+>)*)([〘{OPEN}][{POS}]+[〙{CLOSE}])"
                   rf"((?:\s|&nbsp;|<br\s*/?>)*[(（](?:ナリ|タリ)[)）])?"
                   rf"((?:{SP}｟[^｟｠]{{1,6}}｠)*)")
 USAGE = re.compile(r"^(?:\s|&nbsp;|<br\s*/?>)*[━―]")    # （副）━と━する: leave these alone
-LOG_DIR = os.path.join(HERE, "removed")
+LOG_DIR = os.path.expanduser("~/Documents/anki-script-output/removed")
 
 
 def key(label):

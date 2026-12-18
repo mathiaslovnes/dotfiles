@@ -6,7 +6,7 @@ four-by-three-aspect-ratio filled (note ids survive Change Note Type).
 
 Usage:  python3 read_eminent_backup.py
 It goes through the backups newest first and uses the first one that still
-contains Eminent V2.4 with notes. Output goes to ./eminent_export/.
+contains Eminent V2.4 with notes. Output goes to ~/Documents/anki-script-output/eminent_export/.
 Needs Python 3.14+ (built-in zstd) or the `zstandard` package or the `zstd` tool.
 """
 
@@ -21,7 +21,7 @@ import zipfile
 BACKUP_DIR = os.path.expanduser("~/Library/Application Support/Anki2/user 1/backups")
 NOTE_TYPE = "Eminent V2.4"
 FLAG_FIELD = "four-by-three-aspect-ratio"
-OUT_DIR = "eminent_export"
+OUT_DIR = os.path.expanduser("~/Documents/anki-script-output/eminent_export")
 
 
 def zstd_decompress(data):
@@ -198,7 +198,7 @@ def main():
         f"Read from {os.path.basename(bk)}: {len(nt['notes'])} {NOTE_TYPE} notes, "
         f"{len(flagged)} with {FLAG_FIELD} filled"
     )
-    print(f"Wrote templates, styling.css and four_by_three_notes.tsv to ./{OUT_DIR}/")
+    print(f"Wrote templates, styling.css and four_by_three_notes.tsv to {OUT_DIR}/")
 
 
 if __name__ == "__main__":

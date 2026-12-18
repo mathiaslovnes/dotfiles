@@ -13,7 +13,7 @@ def ac(a, **p):
 
 nid = 1727299520718
 sp = ac("notesInfo", notes=[nid])[0]["fields"]["sentence-pitch"]["value"]
-bk = os.path.expanduser("~/scripts/output/removed/sentence-pitch-1727299520718-20261029.html")
+bk = os.path.expanduser("~/Documents/anki-script-output/removed/sentence-pitch-1727299520718-20261029.html")
 if not os.path.exists(bk):
     open(bk, "w").write(sp)
 old = ('<span class="u ps"><span class="rt"><span class="mo l heiban">ほ</span><span class="mo h up heiban">う</span>'

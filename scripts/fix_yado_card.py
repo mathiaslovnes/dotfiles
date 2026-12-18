@@ -13,7 +13,7 @@ def ac(a, **p):
 
 nid = 1738751224767
 sp = ac("notesInfo", notes=[nid])[0]["fields"]["sentence-pitch"]["value"]
-backup = os.path.expanduser("~/scripts/output/removed/sentence-pitch-1738751224767-20261029.html")
+backup = os.path.expanduser("~/Documents/anki-script-output/removed/sentence-pitch-1738751224767-20261029.html")
 if not os.path.exists(backup):
     open(backup, "w").write(sp)
 fixes = [

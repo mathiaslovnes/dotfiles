@@ -14,6 +14,7 @@ Needs Anki (AnkiConnect) and the browser (Yomitan API) open.
 
 import html
 import json
+import os
 import re
 import time
 import unicodedata
@@ -34,6 +35,7 @@ ANKI_URL = "http://127.0.0.1:8765"
 YOMITAN_URL = "http://127.0.0.1:19633/ankiFields"
 MARKERS = ["expression", "reading", "pitch-accent-categories", "pitch-accent-graphs"]
 EMPTY_MARK = "(empty)"
+OUT = os.path.expanduser("~/Documents/anki-script-output")  # in Documents, so iCloud keeps the change lists
 
 
 def post(url, payload, timeout=60):
@@ -243,9 +245,9 @@ def main():
             + ("" if DRY_RUN else f", {written} updated")
         )
 
-    with open("graph_changes.tsv", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/graph_changes.tsv", "w", encoding="utf-8") as fh:
         fh.write("\n".join(f"{w}\t{r}" for w, r in plan))
-    with open("graph_skipped.tsv", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/graph_skipped.tsv", "w", encoding="utf-8") as fh:
         fh.write("\n".join(skipped))
 
     reasons = {}
@@ -257,12 +259,12 @@ def main():
     )
     for k, v in sorted(reasons.items(), key=lambda kv: -kv[1]):
         print(f"  kept, {k}: {v}")
-    print("Full lists: graph_changes.tsv, graph_skipped.tsv")
+    print(f"Full lists: graph_changes.tsv, graph_skipped.tsv in {OUT}")
     if DRY_RUN:
         write_preview(samples)
         print(
-            "\nDRY RUN - open graph_preview.html to compare old and new graphs "
-            "(macOS: open graph_preview.html)."
+            f"\nDRY RUN - open graph_preview.html in {OUT} to compare old and new graphs "
+            f"(macOS: open '{OUT}/graph_preview.html')."
         )
         print("Set DRY_RUN = False and run again to write.")
         return
@@ -287,7 +289,7 @@ svg > path {{ stroke: #fff !important; }} svg > circle[r="5"] {{ fill: #fff !imp
 <table><tr><th>word</th><th>old graph (add-on)</th><th>new graph (Yomitan)</th></tr>
 {rows}
 </table>"""
-    with open("graph_preview.html", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/graph_preview.html", "w", encoding="utf-8") as fh:
         fh.write(page)
 
 

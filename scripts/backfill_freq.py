@@ -13,12 +13,14 @@ Usage: python3 backfill_freq.py [note type]   (default: subs2srs)
 
 import html
 import json
+import os
 import re
 import sys
 import unicodedata
 import urllib.request
 
 # ---------------- config ----------------
+OUT = os.path.expanduser("~/Documents/anki-script-output")  # in Documents, so iCloud keeps the change lists
 # Per note type (exact name from Tools > Manage Note Types): the word field, and
 # readings to tell homographs apart, tried in order.
 NOTE_TYPES = {
@@ -186,8 +188,8 @@ def main():
         return
     WORD_FIELD = NOTE_TYPES[note_type]["word"]
     READING_FIELDS = NOTE_TYPES[note_type]["readings"]
-    changes_file = f"freq_changes_{note_type}.tsv"
-    skipped_file = f"freq_skipped_{note_type}.tsv"
+    changes_file = f"{OUT}/freq_changes_{note_type}.tsv"
+    skipped_file = f"{OUT}/freq_skipped_{note_type}.tsv"
 
     all_ids = anki("findNotes", query=f'"note:{note_type}"')
     if not all_ids:

@@ -55,7 +55,7 @@ TRANSLATION_CSS = """
 #sentenceTranslation { max-width: 640px; margin: -0.4rem auto 1.2rem; font-size: 1rem; line-height: 1.5; color: #9aa4b2; }
 """
 
-BACKUP_DIR = os.path.expanduser("~/scripts/output/removed")
+BACKUP_DIR = os.path.expanduser("~/Documents/anki-script-output/removed")
 
 
 def _strip(value):

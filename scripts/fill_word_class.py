@@ -12,14 +12,14 @@
   python3 fill_word_class.py            dry run: shows what would change, writes nothing
   python3 fill_word_class.py --apply    write
 
-Update the handlebars first: lookups are cached in scripts/removed, and a cache made with
-the old handlebars would keep the old results. Every change is logged to
-scripts/removed/word-class-<time>.json (note id: old, new)."""
+Update the handlebars first: lookups are cached in ~/Documents/anki-script-output/removed, and a cache
+made with the old handlebars would keep the old results. Every change is logged to
+~/Documents/anki-script-output/removed/word-class-<time>.json (note id: old, new)."""
 import html, json, os, re, sys, time, urllib.request
 from collections import Counter
 
 YOMITAN = "http://127.0.0.1:19633/ankiFields"
-LOG_DIR = os.path.expanduser("~/scripts/output/removed")
+LOG_DIR = os.path.expanduser("~/Documents/anki-script-output/removed")
 CACHE = os.path.join(LOG_DIR, "word-class-yomitan-cache-v2.json")
 OPEN, CLOSE = "（〔［(\\[｟", "）〕］)\\]｠"
 POS = "名代自他動五上下一二段サカ変スル形容副連体感接続頭尾助造語文ナリタダ・"   # what a label may contain (as posRx)

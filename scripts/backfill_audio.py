@@ -34,7 +34,8 @@ REVERT = False  # True: undo, i.e. move OLD_FIELD back into AUDIO_FIELD
 ANKI_URL = "http://127.0.0.1:8765"
 LOCAL_AUDIO_URL = "http://127.0.0.1:5050"
 EMPTY_MARK = "(empty)"  # stored in OLD_FIELD when the note had no audio before
-SAMPLE_DIR = "audio_samples"
+OUT = os.path.expanduser("~/Documents/anki-script-output")  # in Documents, so iCloud keeps the change lists
+SAMPLE_DIR = f"{OUT}/audio_samples"
 
 
 def post(url, payload, timeout=120):
@@ -262,9 +263,9 @@ def main():
             + ("" if DRY_RUN else f", {written} updated")
         )
 
-    with open("audio_changes.tsv", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/audio_changes.tsv", "w", encoding="utf-8") as fh:
         fh.write("\n".join(f"{w}\t{o}\t{nf}" for _, w, o, nf, _ in plan))
-    with open("audio_skipped.tsv", "w", encoding="utf-8") as fh:
+    with open(f"{OUT}/audio_skipped.tsv", "w", encoding="utf-8") as fh:
         fh.write("\n".join(skipped))
 
     reasons = {}
@@ -276,11 +277,11 @@ def main():
     )
     for k, v in sorted(reasons.items(), key=lambda kv: -kv[1]):
         print(f"  unchanged, {k}: {v}")
-    print("Full lists: audio_changes.tsv, audio_skipped.tsv")
+    print(f"Full lists: audio_changes.tsv, audio_skipped.tsv in {OUT}")
 
     if DRY_RUN:
         print(
-            f"\nDRY RUN - the first {min(10, len(plan))} new recordings are saved in ./{SAMPLE_DIR}/ to listen to."
+            f"\nDRY RUN - the first {min(10, len(plan))} new recordings are saved in {SAMPLE_DIR}/ to listen to."
         )
         for _, word, old, new, _ in plan[:15]:
             print(f"  {word}: {old or '(none)'} -> {new}")

@@ -9,7 +9,8 @@ Empty items and &nbsp; at the ends of items are dropped; formatting inside items
 Only notes that were Eminent are touched (read from the pre-conversion backup); a field
 with text next to the list or broken HTML is listed and left alone.
 
-Safety: every change goes to lists_log.tsv before the next note; MODE = "revert" restores
+Safety: every change goes to lists_log.tsv in ~/Documents/anki-script-output before the next note;
+MODE = "revert" restores
 the old field (unless you edited it since). Needs Anki open (AnkiConnect).
 Keep read_eminent_backup.py and crop_eminent_pictures.py in the same folder.
 """
@@ -29,7 +30,7 @@ MODE = "convert"  # "dry-run", "convert" or "revert"
 JOINER = "<br>"  # "; " would put them on one line instead
 # ----------------------------------------
 
-LOG_FILE = "lists_log.tsv"
+LOG_FILE = os.path.expanduser("~/Documents/anki-script-output/lists_log.tsv")  # Documents: iCloud keeps it
 SENSE_JOINER = "; "  # synonyms inside one numbered sense: "1. gap; space"
 BLOCKS = {"div", "ul", "ol", "li"}
 
@@ -152,7 +153,7 @@ def to_lines(value):
 
 def revert():
     if not os.path.exists(LOG_FILE):
-        raise SystemExit(f"No {LOG_FILE} here, nothing to revert.")
+        raise SystemExit(f"No {LOG_FILE}, nothing to revert.")
     entries = {}
     with open(LOG_FILE, encoding="utf-8") as fh:
         for line in fh:

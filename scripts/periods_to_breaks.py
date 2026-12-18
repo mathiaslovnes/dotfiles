@@ -8,11 +8,11 @@ is removed instead, so no empty lines appear.
 
 Changed sentences are recoloured by the Sentence pitch add-on (after the next sync, or
 Tools > Sentence pitch > Color new and changed sentences). Every change is logged to
-scripts/removed/periods-<time>.json (note id: old, new)."""
+~/Documents/anki-script-output/removed/periods-<time>.json (note id: old, new)."""
 import json, os, re, sys, time, urllib.request
 from collections import Counter
 
-LOG_DIR = os.path.expanduser("~/scripts/output/removed")
+LOG_DIR = os.path.expanduser("~/Documents/anki-script-output/removed")
 BR = "\x00BR\x00"
 # what may sit between a 。 and the end of its line: whitespace, &nbsp;, inline tags
 GAP = r"(?:\s|&nbsp;|</?(?:i|b|u|em|strong|span|font|ruby|rt|rb)\b[^>]*>)*"
