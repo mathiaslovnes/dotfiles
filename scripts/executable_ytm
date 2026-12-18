@@ -1,0 +1,24 @@
+#!/bin/zsh -f
+# ytm (YouTube mining): download a video + Japanese subs and open it in mpv
+# Usage: ytm <url>. Files go to ~/Torrents/yt-mining, named by video ID.
+dir=~/Torrents/yt-mining
+id=$(yt-dlp --no-playlist --print id "$1") || exit
+base=$dir/$id
+mkdir -p $dir
+# Japanese audio first: many videos now also carry an English auto-dub track
+yt-dlp --no-playlist -f 'bv*[height<=1080]+ba[language^=ja]/bv*[height<=1080]+ba/b' \
+  --merge-output-format mkv \
+  -o "$base.%(ext)s" "$1" || exit
+# The channel's own Japanese subs, if it uploaded any (already timed properly)
+yt-dlp --no-playlist --skip-download --write-subs --sub-langs 'ja.*' \
+  --convert-subs srt -o "$base.%(ext)s" "$1"
+subs=($base.ja*.srt(N))
+if (( ! $#subs )); then
+  # Otherwise the auto-captions, rebuilt into one line per sentence
+  yt-dlp --no-playlist --skip-download --write-auto-subs --sub-langs 'ja-orig,ja' \
+    --sub-format json3 -o "$base.%(ext)s" "$1"
+  src=$base.ja-orig.json3
+  [[ -e $src ]] || src=$base.ja.json3
+  yt-fill-subs $src $base.ja.srt && rm -f $base.ja*.json3
+fi
+mpv $base.mkv

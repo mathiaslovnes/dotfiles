@@ -6,7 +6,7 @@
 	<string>com.mathiaslovnes.mpv-app-update</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/Users/mathiaslovnes/.local/bin/mpv-app-update</string>
+		<string>/Users/mathiaslovnes/scripts/mpv-app-update</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>

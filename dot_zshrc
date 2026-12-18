@@ -191,8 +191,8 @@ alias cra='chezmoi re-add'
 alias zc='z chezmoi'
 alias ccd='z chezmoi'
 alias cm='chezmoi managed'
-# add everything cum (~/.local/bin/cum) lists; (f) splits on newlines so paths with spaces stay whole
-alias cuma='(cd ~ && chezmoi add ${(f)"$(cum)"})'
+# add everything chezmoi-new lists; (f) splits on newlines so paths with spaces stay whole
+alias chezmoi-add-new='(cd ~ && chezmoi add ${(f)"$(chezmoi-new)"})'
 
 ## Yabai/skhd (macOS only)
 if [[ "$OSTYPE" == darwin* ]]; then
@@ -450,3 +450,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # ~/bin holds chezmoi and the nvim symlink
 export PATH="$HOME/bin:$PATH"
+
+# My own scripts, so they run by name
+export PATH="$HOME/scripts:$PATH"

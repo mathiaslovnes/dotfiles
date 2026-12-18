@@ -7,7 +7,7 @@
     <key>ProgramArguments</key>
     <array>
         <string>/opt/homebrew/bin/python3</string>
-        <string>/Users/mathiaslovnes/.local/bin/anki-icloud-backup</string>
+        <string>/Users/mathiaslovnes/scripts/anki-icloud-backup</string>
     </array>
     <!-- run when Anki writes a backup -->
     <key>WatchPaths</key>
