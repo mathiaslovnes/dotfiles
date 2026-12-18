@@ -191,8 +191,8 @@ alias cra='chezmoi re-add'
 alias zc='z chezmoi'
 alias ccd='z chezmoi'
 alias cm='chezmoi managed'
-# add everything chezmoi-new lists; (f) splits on newlines so paths with spaces stay whole
-alias chezmoi-add-new='(cd ~ && chezmoi add ${(f)"$(chezmoi-new)"})'
+# add everything chezmoi-list-new lists; (f) splits on newlines so paths with spaces stay whole
+alias chezmoi-add-new='(cd ~ && chezmoi add ${(f)"$(chezmoi-list-new)"})'
 
 ## Yabai/skhd (macOS only)
 if [[ "$OSTYPE" == darwin* ]]; then
