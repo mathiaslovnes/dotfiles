@@ -23,6 +23,31 @@ from aqt.utils import qconnect, tooltip
 ADDON = __name__.split(".")[0]
 
 
+# Anki 26.09's new editor (NewEditor) keeps the note in the webview: no editor.note,
+# only editor.nid (saved notes) and editor.get_note_info() (unsaved notes in Add).
+def is_legacy(editor) -> bool:
+    return hasattr(editor, "note")
+
+
+def get_note(editor, cb) -> None:
+    """Call cb(note) with the editor's current note, for the old and the new editor."""
+    if is_legacy(editor):
+        return cb(editor.note)
+    if getattr(editor, "nid", None):
+        return cb(mw.col.get_note(editor.nid))
+
+    def done(info):
+        note = mw.col.new_note(mw.col.models.get(info.mid))
+        for i, v in enumerate(info.fields[: len(note.fields)]):
+            note.fields[i] = v
+        cb(note)
+    editor.get_note_info(done)
+
+
+def reload_editor(editor) -> None:
+    (editor.loadNoteKeepingFocus if is_legacy(editor) else editor.reload_note)()
+
+
 def cfg() -> dict:
     return mw.addonManager.getConfig(ADDON) or {}
 
@@ -139,17 +164,23 @@ class PickerDialog(QDialog):
                 return
             name = mw.col.media.write_data(media_name(url), data)   # renamed if the name is taken by other data
             field = cfg().get("audio_field", "word-audio")
-            note = editor.note
+            if is_legacy(editor):
+                note = editor.note
+            elif getattr(editor, "nid", None):
+                note = mw.col.get_note(editor.nid)   # just saved, so the stored note is current
+            else:
+                tooltip("Add the card first, then pick its audio from Browse.", parent=self)
+                return
             if note is None or field not in note:
                 tooltip(f"This note has no {field} field.", parent=self)
                 return
             note[field] = f"[sound:{name}]"
-            if editor.addMode:
+            if is_legacy(editor) and editor.addMode:
                 editor.loadNote()
             else:
                 from aqt.operations.note import update_note
                 update_note(parent=editor.widget, note=note).success(
-                    lambda _: editor.loadNoteKeepingFocus()).run_in_background()
+                    lambda _: reload_editor(editor)).run_in_background()
             tooltip("Word audio replaced", parent=editor.parentWindow)
             self.accept()
 
@@ -158,7 +189,10 @@ class PickerDialog(QDialog):
 
 
 def open_picker(editor) -> None:
-    note = editor.note
+    get_note(editor, lambda note: _open_picker(editor, note))
+
+
+def _open_picker(editor, note) -> None:
     if note is None:
         return
     word, reading = word_and_reading(note)

@@ -27,6 +27,31 @@ from aqt.qt import (QAction, QApplication, QCheckBox, QColor, QDialog, QDialogBu
 from aqt.sound import av_player, play_clicked_audio
 from aqt.theme import theme_manager
 from aqt.utils import showWarning, tooltip
+
+
+# Anki 26.09's new editor (NewEditor) keeps the note in the webview: no editor.note,
+# only editor.nid (saved notes) and editor.get_note_info() (unsaved notes in Add).
+def is_legacy(editor) -> bool:
+    return hasattr(editor, "note")
+
+
+def get_note(editor, cb) -> None:
+    """Call cb(note) with the editor's current note, for the old and the new editor."""
+    if is_legacy(editor):
+        return cb(editor.note)
+    if getattr(editor, "nid", None):
+        return cb(mw.col.get_note(editor.nid))
+
+    def done(info):
+        note = mw.col.new_note(mw.col.models.get(info.mid))
+        for i, v in enumerate(info.fields[: len(note.fields)]):
+            note.fields[i] = v
+        cb(note)
+    editor.get_note_info(done)
+
+
+def reload_editor(editor) -> None:
+    (editor.loadNoteKeepingFocus if is_legacy(editor) else editor.reload_note)()
 from aqt.webview import AnkiWebView
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -669,9 +694,9 @@ class Cutter(QDialog):
             update_note(parent=mw, note=self.note).run_in_background()
         elif self.note.id:
             update_note(parent=self.editor.widget, note=self.note).success(
-                lambda _: self.editor.loadNoteKeepingFocus()).run_in_background()
+                lambda _: reload_editor(self.editor)).run_in_background()
         else:
-            self.editor.loadNoteKeepingFocus()
+            self.editor.loadNoteKeepingFocus()   # unsaved note in Add: only the old editor gets here
 
     def keep_as_is(self):
         """Queue: the card stays as it is, marked as looked at (clip-cut::kept, or still
@@ -750,13 +775,15 @@ class Cutter(QDialog):
 
 
 def open_cutter(editor):
-    note = editor.note
     c = cfg()
-    if not note or note.note_type()["name"] != c["note_type"]:
-        tooltip(f"Only for {c['note_type']} notes")
-        return
 
-    def show():
+    def show(note):
+        if not note or note.note_type()["name"] != c["note_type"]:
+            tooltip(f"Only for {c['note_type']} notes")
+            return
+        if not note.id and not is_legacy(editor):
+            tooltip("Add the card first, then cut it from Browse.")
+            return
         m = re.search(r"\[sound:([^\]]+)\]", note[c["audio_field"]])
         orig = originals().get(str(note.id)) if note.id else None
         if orig:
@@ -765,7 +792,7 @@ def open_cutter(editor):
         if src and not os.path.exists(os.path.join(mw.col.media.dir(), src)):
             src = None  # audio file missing: cut the text only
         Cutter(editor, note, src, orig).show()
-    editor.call_after_note_saved(show)
+    editor.call_after_note_saved(lambda: get_note(editor, show))
 
 
 def add_button(buttons, editor):
