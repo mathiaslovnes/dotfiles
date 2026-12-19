@@ -1,19 +1,16 @@
 # Downloaded into ~ by chezmoi and refreshed weekly (chezmoi -R apply forces it). Read as a template.
 
-# Oh My Zsh; its own updater is off in .zshrc so the two don't fight
+# Oh My Zsh as a git clone, which its own updater (on in .zshrc) needs. chezmoi only clones it when it's
+# missing, and the files in a clone don't count in chezmoi status.
 [".oh-my-zsh"]
-    type = "archive"
-    url = "https://github.com/ohmyzsh/ohmyzsh/archive/master.tar.gz"
-    exact = true
-    stripComponents = 1
-    refreshPeriod = "168h"
+    type = "git-repo"
+    url = "https://github.com/ohmyzsh/ohmyzsh.git"
+    clone.args = ["--depth", "1"]
 
-# notifications for long commands; not in Homebrew, so downloaded on both OSes
+# notifications for long commands; not in Homebrew, so cloned on both OSes
 [".zsh/zsh-auto-notify"]
-    type = "archive"
-    url = "https://github.com/MichaelAquilina/zsh-auto-notify/archive/master.tar.gz"
-    exact = true
-    stripComponents = 1
+    type = "git-repo"
+    url = "https://github.com/MichaelAquilina/zsh-auto-notify.git"
     refreshPeriod = "168h"
 
 {{ if eq .chezmoi.os "linux" -}}
